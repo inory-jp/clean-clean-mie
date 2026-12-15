@@ -1,4 +1,5 @@
 ---
+import { servicePhoto, photoPosition } from "../../lib/service-photo";
 import Layout from "../../layouts/Layout.astro";
 import PageCTA from "../../components/PageCTA.astro";
 import Icon from "../../components/Icon.astro";
@@ -76,7 +77,8 @@ const faqSchema = serviceFaqs.length
 
     {/* PC: Image positioned right, faded into background via mask */}
     <img
-      src={`/assets/services/${category.slug}-hero.png`}
+      src={servicePhoto(category.slug)}
+      style={{ objectPosition: photoPosition(category.slug) }}
       alt=""
       class="hero-image hidden md:block absolute top-0 right-0 h-full object-cover z-0"
       loading="eager"
@@ -86,7 +88,8 @@ const faqSchema = serviceFaqs.length
     {/* SP: Image stacked on top with rounded bottom, text below on solid background */}
     <div class="md:hidden">
       <img
-        src={`/assets/services/${category.slug}-hero.png`}
+        src={servicePhoto(category.slug)}
+        style={{ objectPosition: photoPosition(category.slug) }}
         alt=""
         class="w-full aspect-[3/2] object-cover"
         loading="eager"

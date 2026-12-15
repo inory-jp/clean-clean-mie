@@ -1,4 +1,5 @@
 ---
+import { servicePhoto, photoPosition } from "../../lib/service-photo";
 import Layout from "../../layouts/Layout.astro";
 import PageHero from "../../components/PageHero.astro";
 import PageCTA from "../../components/PageCTA.astro";
@@ -56,7 +57,8 @@ const tagText = (slug: string) => {
           >
             <div class="relative aspect-video overflow-hidden bg-sky-pale">
               <img
-                src={`/assets/services/${c.slug}-hero.png`}
+                src={servicePhoto(c.slug)}
+                style={{ objectPosition: photoPosition(c.slug) }}
                 alt={c.name}
                 width="700"
                 height="700"
