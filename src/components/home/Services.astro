@@ -1,8 +1,9 @@
 ---
+import { servicePhoto, photoPosition } from "../../lib/service-photo";
 const services = [
   {
     href: "/service/aircon-wall",
-    image: "/assets/services/aircon-wall-hero.png",
+    slug: "aircon-wall",
     name: "エアコンクリーニング（壁掛け）",
     meta: "分解洗浄でカビ・ホコリをすっきり除去。健康と省エネに。",
     tag: "★ 人気No.1",
@@ -13,7 +14,7 @@ const services = [
   },
   {
     href: "/service/aircon-other",
-    image: "/assets/services/aircon-other-hero.png",
+    slug: "aircon-other",
     name: "エアコンクリーニング（天井・床置）",
     meta: "天井埋込・天井吊下・床置タイプに対応。店舗・オフィスも。",
     tag: "店舗・オフィス対応",
@@ -22,7 +23,7 @@ const services = [
   },
   {
     href: "/service/wash",
-    image: "/assets/services/wash-hero.png",
+    slug: "wash",
     name: "洗濯機クリーニング",
     meta: "洗濯槽の裏側の黒カビ・においを分解洗浄。縦型・ドラム式対応。",
     tag: "黒カビ・におい対策",
@@ -31,7 +32,7 @@ const services = [
   },
   {
     href: "/service/water",
-    image: "/assets/services/water-hero.png",
+    slug: "water",
     name: "水まわりクリーニング",
     meta: "浴室・トイレ・洗面から追い焚き配管・浴室乾燥機まで。",
     tag: "浴室・トイレ・洗面",
@@ -40,7 +41,7 @@ const services = [
   },
   {
     href: "/service/kitchen",
-    image: "/assets/services/kitchen-hero.png",
+    slug: "kitchen",
     name: "キッチン・換気扇",
     meta: "頑固な油汚れも分解洗浄で。吸い込み復活。",
     tag: "大掃除におすすめ",
@@ -49,7 +50,7 @@ const services = [
   },
   {
     href: "/service/house",
-    image: "/assets/services/house-hero.png",
+    slug: "house",
     name: "ハウスクリーニング",
     meta: "窓ガラス・サッシ、フロア、ワックス、外まわり高圧洗浄まで。",
     tag: "窓・床・外まわり",
@@ -58,7 +59,7 @@ const services = [
   },
   {
     href: "/service/akiya",
-    image: "/assets/services/akiya-hero.png",
+    slug: "akiya",
     name: "空き家管理事業",
     meta: "宅建士が、ご実家・遠方の不動産を見守ります。",
     tag: "宅建士対応",
@@ -96,7 +97,8 @@ const others = services.slice(1);
         </div>
         <div class="relative aspect-[16/10] overflow-hidden bg-sky-pale">
           <img
-            src={featured.image}
+            src={servicePhoto(featured.slug)}
+            style={{ objectPosition: photoPosition(featured.slug) }}
             alt={featured.name}
             width="700"
             height="700"
@@ -132,7 +134,8 @@ const others = services.slice(1);
         >
           <div class="relative aspect-video overflow-hidden bg-sky-pale">
             <img
-              src={s.image}
+              src={servicePhoto(s.slug)}
+              style={{ objectPosition: photoPosition(s.slug) }}
               alt={s.name}
               width="700"
               height="700"
