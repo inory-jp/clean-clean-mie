@@ -547,6 +547,7 @@ for (const cat of categories) {
             });
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || "送信に失敗しました");
+            if (data.ok === true) window.dispatchEvent(new Event("cc:form-success"));
             localStorage.removeItem("ccmie_cart");
             this.step = 4;
             this.scrollTop();

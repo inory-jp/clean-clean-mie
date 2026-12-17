@@ -1,0 +1,33 @@
+<script is:inline>
+  (() => {
+    if (location.origin !== "https://cleanclean-mie.jp" || window.ccAnalytics) return;
+    window.ccAnalytics = true;
+    const id = "G-YS5PRLRFTZ";
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag("js", new Date());
+    gtag("config", id, {
+      page_location: location.origin + location.pathname,
+      page_referrer: document.referrer ? new URL(document.referrer).origin + "/" : "",
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+    const track = name => gtag("event", name, { send_to: id });
+    document.addEventListener("click", e => {
+      const a = e.target.closest?.("a[href]");
+      if (!a) return;
+      if (a.protocol === "tel:") track("phone_click");
+      if (a.protocol === "line:" || (a.protocol === "https:" &&
+          ["line.me", "www.line.me", "lin.ee", "page.line.me", "liff.line.me"].includes(a.hostname) &&
+          !a.pathname.startsWith("/R/msg/") && !a.pathname.includes("/share"))) {
+        track("line_click");
+      }
+    }, true);
+    window.addEventListener("cc:form-success", () => track("generate_lead"));
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+    document.head.appendChild(script);
+  })();
+</script>
