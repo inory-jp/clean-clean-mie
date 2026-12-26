@@ -29,7 +29,7 @@ const { label, title, accent, lead, breadcrumb = [] } = Astro.props;
       )
     }
     <span class="label-en">{label}</span>
-    <h1 class="section-h2 mt-3" style="font-size: 28px;">
+    <h1 class="section-h2 mt-3">
       <span set:html={
         accent
           ? title.replace(accent, `<span class="accent">${accent}</span>`)
@@ -38,7 +38,7 @@ const { label, title, accent, lead, breadcrumb = [] } = Astro.props;
     </h1>
     {
       lead && (
-        <p class="mt-5 text-text-soft max-w-2xl mx-auto leading-relaxed text-sm md:text-base">
+        <p class="mt-5 text-text-soft max-w-2xl mx-auto body-copy text-balance">
           {lead}
         </p>
       )
@@ -48,17 +48,6 @@ const { label, title, accent, lead, breadcrumb = [] } = Astro.props;
 
 <style>
   h1.section-h2 {
-    font-size: 28px;
-  }
-  @media (min-width: 640px) {
-    h1.section-h2 {
-      font-size: 34px;
-    }
-  }
-  @media (min-width: 768px) {
-    h1.section-h2 {
-      font-size: 44px;
-      line-height: 1.25;
-    }
+    font-size: clamp(1.625rem, 1.22rem + 2vw, 2.75rem);
   }
 </style>
