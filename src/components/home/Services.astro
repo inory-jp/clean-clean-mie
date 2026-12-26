@@ -72,15 +72,15 @@ const featured = services[0];
 const others = services.slice(1);
 ---
 
-<section id="services" class="py-16 md:py-28 px-5 md:px-6 bg-white">
+<section id="services" class="section-pad bg-white">
   <div class="max-w-[1240px] mx-auto">
-    <div class="text-center mb-14">
+    <div class="section-head">
       <span class="label-en">OUR SERVICES</span>
       <h2 class="section-h2 mt-2">
         清潔と安心を、<span class="accent">プロの技術で</span>
       </h2>
       <p class="text-muted mt-4 text-base leading-relaxed">
-        ご家庭の主要な水回り・空調設備を、高品質な技術と専用機材で隅々まで美しく仕上げます。
+        <span class="inline-block">ご家庭の主要な水回り・空調設備を、</span><span class="inline-block">高品質な技術と専用機材で</span><span class="inline-block">隅々まで美しく仕上げます。</span>
       </p>
     </div>
 
@@ -108,7 +108,7 @@ const others = services.slice(1);
         </div>
         <div class="p-6 md:p-10 flex-1 flex flex-col">
           <h3 class="text-navy text-2xl md:text-[28px] font-extrabold leading-tight">{featured.name}</h3>
-          <p class="text-text-soft text-sm mt-3 leading-[1.85] max-w-md">{featured.meta}</p>
+          <p class="text-text-soft body-copy mt-3 max-w-md">{featured.meta}</p>
           <div class="flex gap-1.5 mt-5 flex-wrap">
             {featured.features.map((f) => (
               <span class="bg-sky-pale text-navy px-3 py-1 rounded text-xs font-semibold">{f}</span>
@@ -143,7 +143,7 @@ const others = services.slice(1);
               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
             <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.35) 100%);" />
-            <span class="absolute top-4 left-4 bg-white text-accent px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider shadow-sm">
+            <span class="absolute top-4 left-4 bg-white text-accent px-3 py-1 rounded-full text-xs font-extrabold tracking-wider shadow-sm">
               {s.tag}
             </span>
           </div>
@@ -151,7 +151,7 @@ const others = services.slice(1);
             <h3 class="text-navy text-lg font-extrabold leading-tight">{s.name}</h3>
             <div class="flex items-baseline gap-1.5 mt-2 pt-3 border-t border-dashed border-line">
               <span class="num-mont text-accent text-[24px] font-bold leading-none">¥{s.price}</span>
-              <span class="text-muted text-[10px]">〜（税込）</span>
+              <span class="text-muted text-xs">〜（税込）</span>
             </div>
             <span class="inline-flex items-center gap-1 text-navy font-bold text-xs mt-3">
               詳しく見る <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>

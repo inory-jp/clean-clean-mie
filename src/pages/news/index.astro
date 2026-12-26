@@ -37,7 +37,7 @@ const categoryColor: Record<string, string> = {
               data-category=""
             >
               すべて
-              <span class="ml-1.5 text-[10px] opacity-90">{news.length}</span>
+              <span class="ml-1.5 text-xs opacity-90">{news.length}</span>
             </button>
             {categories.map((c) => {
               const count = news.filter((n) => n.category === c).length;
@@ -48,7 +48,7 @@ const categoryColor: Record<string, string> = {
                   data-category={c}
                 >
                   {c}
-                  <span class="ml-1.5 text-[10px] text-muted">{count}</span>
+                  <span class="ml-1.5 text-xs text-muted">{count}</span>
                 </button>
               );
             })}
@@ -90,10 +90,10 @@ const categoryColor: Record<string, string> = {
                 )}
                 <div class="p-5 flex-1 flex flex-col">
                   <div class="flex items-center gap-2 mb-3">
-                    <span class:list={["text-[10px] px-2.5 py-1 rounded-full font-bold", categoryColor[n.category] || "bg-sky-pale text-navy"]}>
+                    <span class:list={["text-xs px-2.5 py-1 rounded-full font-bold", categoryColor[n.category] || "bg-sky-pale text-navy"]}>
                       {n.category}
                     </span>
-                    <span class="text-[10px] text-muted num-mont">
+                    <span class="text-xs text-muted num-mont">
                       {formatDate(n.published_at || n.publishedAt)}
                     </span>
                   </div>

@@ -30,9 +30,9 @@ const voices = [
 ];
 ---
 
-<section id="voices" class="py-16 md:py-24 px-5 md:px-6 bg-bg-soft">
+<section id="voices" class="section-pad bg-bg-soft">
   <div class="max-w-[1240px] mx-auto">
-    <div class="text-center mb-12">
+    <div class="section-head">
       <span class="label-en">CUSTOMER VOICES</span>
       <h2 class="section-h2 mt-2">
         お客様の<span class="accent">ありがとう</span>
@@ -81,7 +81,7 @@ const voices = [
               </div>
               <div class="flex-1 min-w-0">
                 <div class="font-bold text-text text-sm">{v.name}</div>
-                <div class="text-[11px] text-muted">ローカルガイド · {v.date}</div>
+                <div class="text-xs text-muted">ローカルガイド · {v.date}</div>
               </div>
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="shrink-0">
                 <path fill="#4285F4" d="M22.5 12.27c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -94,7 +94,7 @@ const voices = [
               {"★".repeat(v.rating)}
               <span style="color: #E1E8F0;">{"★".repeat(5 - v.rating)}</span>
             </div>
-            <p class="text-text-soft text-sm leading-[1.85]">{v.body}</p>
+            <p class="text-text-soft body-copy">{v.body}</p>
             <div class="mt-4 pt-3 border-t border-line-soft text-xs text-muted">
               依頼内容: <span class="font-bold text-navy">{v.service}</span>
             </div>
