@@ -20,8 +20,8 @@ const brand = `CLEAN×CLEAN（${site.brand_kana}）津中央店`;
       <div class="relative z-[1]" id="heroSlider">
         <div class="px-4 pt-3 pb-5 md:pb-7 text-center">
           <p class="text-xs md:text-sm font-bold text-navy">{brand}</p>
-          <h1 class="mt-2 text-xl sm:text-2xl md:text-3xl font-black leading-tight text-text">
-            津市・松阪市のエアコンクリーニング
+          <h1 class="mt-2 text-[clamp(1.125rem,5vw,1.875rem)] font-black leading-snug text-text">
+            津市・松阪市の<wbr /><span class="inline-block">エアコンクリーニング</span>
           </h1>
         </div>
         <div class="slider-viewport overflow-hidden">
@@ -84,7 +84,7 @@ const brand = `CLEAN×CLEAN（${site.brand_kana}）津中央店`;
             <Icon name="phone" size={18} /> <span class="num-mont">059-271-5908</span>
           </a>
         </div>
-        <div class="mt-5 px-4 text-center text-[11px] sm:text-xs text-muted leading-relaxed">
+        <div class="mt-5 px-4 text-center text-xs text-muted leading-relaxed">
           対応エリア: 津・松阪・鈴鹿ほか三重県全域 ／ 損害保険完備 ／ 翌営業日中に一次返信
         </div>
       </div>
@@ -92,11 +92,11 @@ const brand = `CLEAN×CLEAN（${site.brand_kana}）津中央店`;
       <div class="relative max-w-[1240px] mx-auto px-4 md:px-8 py-12 md:py-20 grid md:grid-cols-2 gap-8 items-center z-[1]">
         <div>
           <p class="text-sm md:text-base font-bold text-navy">{brand}</p>
-          <h1 class="mt-4 text-3xl sm:text-4xl md:text-[52px] font-black leading-[1.2] text-text" style="letter-spacing: -0.02em;">
+          <h1 class="mt-4 text-[clamp(1.625rem,7.5vw,2.5rem)] md:text-[min(4.25vw,3.25rem)] font-black leading-snug text-text" style="letter-spacing: -0.02em;">
             津市・松阪市の<br />
             <span class="text-navy">エアコンクリーニング</span>
           </h1>
-          <p class="mt-5 text-text-soft leading-[1.85] text-sm md:text-base">
+          <p class="mt-5 text-text-soft body-copy">
             店主が直接施工。損害保険完備。三重県内出張費 無料。<br class="hidden md:inline" />
             分解洗浄でカビ・ホコリを徹底除去します。
           </p>
@@ -104,7 +104,7 @@ const brand = `CLEAN×CLEAN（${site.brand_kana}）津中央店`;
             <span class="num-mont text-accent text-3xl md:text-4xl font-black">¥11,000</span>
             <span class="text-xs md:text-sm text-muted">〜（壁掛け1台・税込）</span>
           </div>
-          <div class="mt-7 md:mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4">
+          <div class="mt-7 md:mt-9 flex flex-col lg:flex-row gap-3 sm:gap-4">
             <a href="/contact" class="btn-cta btn-large">
               <Icon name="clipboard" size={18} /> お申込み・見積もり
             </a>

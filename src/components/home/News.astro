@@ -14,7 +14,7 @@ const categoryColor: Record<string, string> = {
 
 {
   news.length > 0 && (
-    <section id="news" class="py-16 md:py-32 px-5 md:px-6 bg-white">
+    <section id="news" class="section-pad bg-white">
       <div class="max-w-[1240px] mx-auto">
         <div class="flex items-end justify-between mb-12 flex-wrap gap-4">
           <div>
@@ -51,7 +51,7 @@ const categoryColor: Record<string, string> = {
               )}
               <div class="p-7 flex-1 flex flex-col">
                 <div class="flex items-center gap-3 mb-3">
-                  <span class:list={["text-[11px] px-3 py-1 rounded-full font-bold", categoryColor[featured.category] || "bg-sky-pale text-navy"]}>
+                  <span class:list={["text-xs px-3 py-1 rounded-full font-bold", categoryColor[featured.category] || "bg-sky-pale text-navy"]}>
                     {featured.category}
                   </span>
                   <span class="text-xs text-muted num-mont">
@@ -93,10 +93,10 @@ const categoryColor: Record<string, string> = {
                 )}
                 <div class="p-5 flex-1 flex flex-col">
                   <div class="flex items-center gap-2 mb-2">
-                    <span class:list={["text-[10px] px-2 py-0.5 rounded-full font-bold", categoryColor[n.category] || "bg-sky-pale text-navy"]}>
+                    <span class:list={["text-xs px-2 py-0.5 rounded-full font-bold", categoryColor[n.category] || "bg-sky-pale text-navy"]}>
                       {n.category}
                     </span>
-                    <span class="text-[10px] text-muted num-mont">
+                    <span class="text-xs text-muted num-mont">
                       {formatDate(n.published_at || n.publishedAt)}
                     </span>
                   </div>

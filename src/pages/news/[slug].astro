@@ -146,77 +146,79 @@ const ogImage = article.eyecatch?.url
     line-height: 1.85;
     color: #1a2738;
   }
-  .prose-content h2 {
-    font-size: 1.5rem;
+  .prose-content :global(h2) {
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.5rem);
+    line-height: 1.5;
     font-weight: 900;
     margin: 2.5rem 0 1rem;
     padding-bottom: 0.5rem;
     border-bottom: 3px solid #1e88b0;
   }
-  .prose-content h3 {
-    font-size: 1.25rem;
+  .prose-content :global(h3) {
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+    line-height: 1.55;
     font-weight: 800;
     margin: 2rem 0 0.75rem;
     color: #0d5b7a;
   }
-  .prose-content p {
+  .prose-content :global(p) {
     margin: 1.25rem 0;
   }
-  .prose-content a {
+  .prose-content :global(a) {
     color: #1e88b0;
     text-decoration: underline;
   }
-  .prose-content ul,
-  .prose-content ol {
+  .prose-content :global(ul),
+  .prose-content :global(ol) {
     margin: 1.25rem 0;
     padding-left: 1.5rem;
   }
-  .prose-content ul li {
+  .prose-content :global(ul li) {
     list-style: disc;
     margin: 0.5rem 0;
   }
-  .prose-content ol li {
+  .prose-content :global(ol li) {
     list-style: decimal;
     margin: 0.5rem 0;
   }
-  .prose-content img {
+  .prose-content :global(img) {
     max-width: 100%;
     height: auto;
     border-radius: 0.75rem;
     margin: 1.5rem 0;
   }
-  .prose-content blockquote {
+  .prose-content :global(blockquote) {
     border-left: 4px solid #78c8e0;
     padding: 0.75rem 1rem;
     background: #f5fbfd;
     margin: 1.5rem 0;
     color: #3f4e63;
   }
-  .prose-content code {
+  .prose-content :global(code) {
     background: #f7fafc;
     padding: 0.15rem 0.4rem;
     border-radius: 0.25rem;
     font-size: 0.9em;
     color: #e55f2c;
   }
-  .prose-content pre {
+  .prose-content :global(pre) {
     background: #1a2738;
     color: #fff;
     padding: 1rem;
     border-radius: 0.5rem;
     overflow-x: auto;
   }
-  .prose-content table {
+  .prose-content :global(table) {
     width: 100%;
     border-collapse: collapse;
     margin: 1.5rem 0;
   }
-  .prose-content th,
-  .prose-content td {
+  .prose-content :global(th),
+  .prose-content :global(td) {
     padding: 0.6rem 0.8rem;
     border: 1px solid #e1e8f0;
   }
-  .prose-content th {
+  .prose-content :global(th) {
     background: #e8f5f9;
     font-weight: 700;
   }
