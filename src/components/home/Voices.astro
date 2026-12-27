@@ -1,30 +1,29 @@
 ---
+/* 手動更新時は集計値・確認日と、各投稿の星・抜粋・共有リンクを照合する。 */
+const summary = { rating: "5.0", count: 5, checked: "2026年12月27日" };
 const voices = [
   {
-    initial: "M",
-    name: "M.K 様",
-    date: "2026年4月",
+    initial: "O",
     rating: 5,
-    body: "エアコンの中がこんなに汚れているとは思いませんでした。分解洗浄で見違えるようにキレイに。栗田さんの丁寧な対応に感動しました。",
-    service: "エアコンクリーニング",
+    body: "料金もとても良心的なのに、作業は丁寧で、しかも手際がよく迅速。細かいところまでしっかりきれいにしていただき、仕上がりにも大変満足しています。",
+    service: "エアコン・浴室",
+    url: "https://maps.app.goo.gl/mEw3qgLgTq7rtUz77",
     avatarBg: "linear-gradient(135deg, #4FC3F7, #1E88B0)",
   },
   {
-    initial: "T",
-    name: "T.S 様",
-    date: "2026年3月",
+    initial: "N",
     rating: 5,
-    body: "時間通りに来ていただき、養生もしっかり、価格も明朗で安心できました。お風呂も追い焚き配管の中まで除菌洗浄してもらえて、満足です。",
-    service: "お風呂クリーニング",
+    body: "店舗のエアコンと換気扇のクリーニングを依頼しました。予約の対応も迅速でクリーニング当日もご連絡もいただきました。",
+    service: "店舗のエアコン・換気扇",
+    url: "https://maps.app.goo.gl/ZaHqJNuYD1UTx6zw9",
     avatarBg: "linear-gradient(135deg, #FFB088, #FF7A45)",
   },
   {
-    initial: "A",
-    name: "A.N 様",
-    date: "2026年2月",
-    rating: 4,
-    body: "説明がわかりやすく、こちらの質問にも丁寧に答えてくれました。換気扇の油汚れがピカピカになって本当にうれしいです。",
-    service: "キッチン・換気扇",
+    initial: "H",
+    rating: 5,
+    body: "次入居される方がすぐ決まったので\n急いでハウスクリーニングしていただきました\n急にも関わらず対応していただき　ありがとうございました",
+    service: "アパートの空室清掃",
+    url: "https://maps.app.goo.gl/UJRxSru3Z51MW4gz5",
     avatarBg: "linear-gradient(135deg, #81C784, #2E7D32)",
   },
 ];
@@ -38,7 +37,7 @@ const voices = [
         お客様の<span class="accent">ありがとう</span>
       </h2>
       <p class="text-muted mt-4 text-sm">
-        ※ 下の3件はサンプルです。実際のクチコミはGoogleマップでご確認ください。
+        Googleマップに寄せられたクチコミから、<wbr />{voices.length}件を抜粋してご紹介します。
       </p>
     </div>
 
@@ -53,6 +52,13 @@ const voices = [
             <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.17 7.07l3.68 2.84C6.71 7.31 9.14 5.38 12 5.38z"/>
           </svg>
           <span class="font-bold text-text">Google</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="num-mont text-3xl md:text-4xl leading-none">{summary.rating}</span>
+          <div>
+            <div class="text-sm font-bold text-navy-deep">5点満点・{summary.count}件</div>
+            <div class="text-xs text-muted mt-1">{summary.checked}時点</div>
+          </div>
         </div>
         <a
           href="https://www.google.com/maps/place/ＣＬＥＡＮ✕ＣＬＥＡＮ津中央店/data=!4m6!3m5!1s0x60040def4498a66f:0x2e6b13b46e0d4925!8m2!3d34.742322!4d136.5151622!16s%2Fg%2F11z3hdkbxj"
@@ -69,7 +75,7 @@ const voices = [
     <div class="grid md:grid-cols-3 gap-6">
       {
         voices.map((v) => (
-          <article class="bg-white rounded-2xl p-6 border border-line-soft hover:shadow-md transition-shadow">
+          <article class="flex flex-col bg-white rounded-2xl p-6 md:p-4 lg:p-6 border border-line-soft hover:shadow-md transition-shadow">
             <div class="flex items-start gap-3 mb-4">
               <div
                 class="w-10 h-10 rounded-full flex items-center justify-center text-white font-extrabold text-sm shrink-0"
@@ -78,8 +84,8 @@ const voices = [
                 {v.initial}
               </div>
               <div class="flex-1 min-w-0">
-                <div class="font-bold text-text text-sm">{v.name}</div>
-                <div class="text-xs text-muted">ローカルガイド · {v.date}</div>
+                <div class="font-bold text-text text-sm">{v.initial} 様</div>
+                <div class="text-xs text-muted">Googleマップ</div>
               </div>
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="shrink-0">
                 <path fill="#4285F4" d="M22.5 12.27c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -88,14 +94,18 @@ const voices = [
                 <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.17 7.07l3.68 2.84C6.71 7.31 9.14 5.38 12 5.38z"/>
               </svg>
             </div>
-            <div class="text-gold text-sm tracking-wider mb-3">
+            <div role="img" aria-label={`5点満点中${v.rating}点`} class="text-gold text-sm tracking-wider mb-3">
               {"★".repeat(v.rating)}
               <span style="color: #E1E8F0;">{"★".repeat(5 - v.rating)}</span>
             </div>
-            <p class="text-text-soft body-copy">{v.body}</p>
+            <blockquote cite={v.url} class="flex-1 text-text-soft body-copy whitespace-pre-line">{v.body}</blockquote>
             <div class="mt-4 pt-3 border-t border-line-soft text-xs text-muted">
-              依頼内容: <span class="font-bold text-navy">{v.service}</span>
+              依頼内容　<span class="font-bold text-navy">{v.service}</span>
             </div>
+            <a href={v.url} target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-navy-deep hover:underline">
+              <span class="sr-only">{v.initial}様の</span>原文を見る <span aria-hidden="true">↗</span>
+              <span class="sr-only">（Googleマップを新しいタブで開きます）</span>
+            </a>
           </article>
         ))
       }
