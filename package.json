@@ -29,6 +29,9 @@
     },
     "@mapbox/node-pre-gyp": {
       "tar": "8.1.5"
+    },
+    "css-select": {
+      "domutils": "4.1.2"
     }
   }
 }
