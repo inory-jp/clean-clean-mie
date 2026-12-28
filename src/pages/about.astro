@@ -52,9 +52,9 @@ const values = [
     breadcrumb={[{ label: "会社概要", href: "/about" }]}
   />
 
-  <section class="py-16 md:py-24 px-5 md:px-6 bg-white">
+  <section class="section-pad bg-white">
     <div class="max-w-4xl mx-auto">
-      <div class="text-center mb-10 md:mb-12">
+      <div class="section-head">
         <span class="label-en">COMPANY</span>
         <h2 class="section-h2 mt-2">
           会社<span class="accent">情報</span>
@@ -88,9 +88,9 @@ const values = [
     </div>
   </section>
 
-  <section class="py-16 md:py-24 px-5 md:px-6 bg-bg-soft">
+  <section class="section-pad bg-bg-soft">
     <div class="max-w-4xl mx-auto">
-      <div class="text-center mb-10 md:mb-12">
+      <div class="section-head">
         <span class="label-en">REPRESENTATIVE</span>
         <h2 class="section-h2 mt-2">
           店主<span class="accent">ごあいさつ</span>
@@ -111,12 +111,12 @@ const values = [
           <div class="mt-4 font-black text-lg text-text">栗田 祐志</div>
           <div class="text-xs text-muted">くりた ゆうじ</div>
           <div class="mt-4 flex flex-wrap gap-1.5 justify-center">
-            <span class="text-[10px] bg-navy text-white px-2 py-1 rounded-full font-bold">宅地建物取引士</span>
+            <span class="text-xs bg-navy text-white px-2 py-1 rounded-full font-bold">宅地建物取引士</span>
           </div>
         </div>
 
         <div class="md:col-span-2">
-          <p class="text-text-soft leading-[1.95] text-sm md:text-base">
+          <p class="text-text-soft body-copy">
             はじめまして、CLEAN×CLEAN 津中央店の栗田です。<br /><br />
             長年お世話になってきたハウスクリーニングの世界で、お客様からいただく「ありがとう」のひと言こそが、何よりの励みでした。<br /><br />
             だからこそ私は、下請けには出さず、店主である私が直接、責任を持って施工いたします。一軒一軒のご家庭に丁寧に向き合い、お引渡しの瞬間に笑顔を交わせる。<br /><br />
@@ -127,9 +127,9 @@ const values = [
     </div>
   </section>
 
-  <section class="py-16 md:py-24 px-5 md:px-6 bg-white">
+  <section class="section-pad bg-white">
     <div class="max-w-5xl mx-auto">
-      <div class="text-center mb-10 md:mb-14">
+      <div class="section-head">
         <span class="label-en">OUR VALUES</span>
         <h2 class="section-h2 mt-2">
           私たちが大切にしている<span class="accent">3つのこと</span>
@@ -152,7 +152,7 @@ const values = [
                 <svg viewBox="0 0 24 24" class="w-8 h-8 md:w-9 md:h-9" fill="white" set:html={v.svg} />
               </div>
               <h3 class="text-navy mb-3 text-lg md:text-[22px] font-extrabold leading-snug">{v.title}</h3>
-              <p class="text-text-soft text-sm leading-[1.85]">{v.body}</p>
+              <p class="text-text-soft body-copy">{v.body}</p>
             </div>
           ))
         }
@@ -160,9 +160,9 @@ const values = [
     </div>
   </section>
 
-  <section class="py-16 md:py-24 px-5 md:px-6 bg-bg-soft">
+  <section class="section-pad bg-bg-soft">
     <div class="max-w-4xl mx-auto">
-      <div class="text-center mb-10">
+      <div class="section-head">
         <span class="label-en">STORE LOCATION</span>
         <h2 class="section-h2 mt-2">
           店舗<span class="accent">情報</span>
@@ -181,7 +181,7 @@ const values = [
               <Icon name="pin" size={18} />
             </div>
             <div>
-              <div class="text-[10px] text-muted font-bold tracking-wider mb-1">所在地</div>
+              <div class="text-xs text-muted font-bold tracking-wider mb-1">所在地</div>
               <div class="text-text">〒{site.postal_code}<br />{site.address}</div>
             </div>
           </div>
@@ -190,7 +190,7 @@ const values = [
               <Icon name="clock" size={18} />
             </div>
             <div>
-              <div class="text-[10px] text-muted font-bold tracking-wider mb-1">営業時間</div>
+              <div class="text-xs text-muted font-bold tracking-wider mb-1">営業時間</div>
               <div class="text-text">{site.hours}<br />{site.holiday}</div>
             </div>
           </div>

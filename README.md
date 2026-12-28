@@ -33,16 +33,7 @@ microCMSやメール配信など、外部サービスの環境差異にも注意
 
 ## 公開手順
 
-1. 最新origin/mainから専用worktree・作業ブランチを用意する。既存の未コミット作業を混ぜない。
-2. 対象だけを変更・検証し、個別にstageしてcommitする。
-3. 作業ブランチへpushし、base=mainのPRを作成する。
-4. VercelのGit連携Previewで、最新head SHAとの一致とビルド成功を確認する。
-5. PC・スマホ幅で対象ページ、画像、内部リンク、問い合わせ画面を確認する。実送信は送信先と承認範囲を別途確定する。
-6. 本人へ差分・SHA・Preview URL・検証結果を提示する。追加commit後は再確認する。
-7. 本人がGitHub画面でMergeする。main保護のチェックを迂回しない。
-8. Merge後、ProductionのソースSHAとmainを照合し、本番URLの表示を確認する。
-
-mainへの直接push・CodexによるMerge・CLI/APIからの直接本番デプロイは行わない。
+[サイト固有の確認事項](AGENTS.md)と、そこから参照する共通ルールに従う。
 
 ## 復旧
 

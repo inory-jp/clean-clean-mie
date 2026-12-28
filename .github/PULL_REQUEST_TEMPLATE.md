@@ -12,7 +12,7 @@
 - 残件・復旧時の注意：
 
 ## 本番反映
-- [ ] 本人が最新差分とPreviewを確認した（日時・SHA）
-- [ ] 本人がGitHub画面でMergeする（CodexはMergeしない）
+- [ ] 最新差分・Preview・検証結果を確認した（日時・head SHA）
+- [ ] 共通ルールに沿って承認範囲を確認した（対象・マージ実行者）
 - Merge後のmain SHA / Production deployment ID・ソースSHA：
 - 本番URL・確認結果：

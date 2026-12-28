@@ -15,12 +15,12 @@ const telHref = "tel:0592715908";
   class="sticky top-0 z-50 bg-white border-b border-line-soft"
   style="-webkit-transform: translateZ(0); transform: translateZ(0);"
 >
-  <div class="max-w-7xl mx-auto px-4 md:px-8 py-3 md:py-4 flex items-center justify-between gap-4">
+  <div class="max-w-7xl mx-auto px-4 xl:px-8 py-3 md:py-4 flex items-center justify-between gap-4">
     <a href="/" class="flex items-center shrink-0">
-      <img src="/assets/logo.png" alt="CLEAN×CLEAN" class="h-7 md:h-9 w-auto" />
+      <img src="/assets/logo.png" alt="CLEAN×CLEAN" class="h-7 xl:h-9 w-auto" />
     </a>
 
-    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
+    <nav class="hidden lg:flex items-center gap-4 xl:gap-7 text-sm font-medium">
       {
         navItems.map((item) => (
           <a
@@ -36,14 +36,14 @@ const telHref = "tel:0592715908";
     <div class="flex items-center gap-2 md:gap-3">
       <a
         href={telHref}
-        class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-navy/20 text-navy text-sm font-bold hover:bg-sky-pale transition-colors"
+        class="hidden md:inline-flex whitespace-nowrap items-center gap-2 px-4 py-2 rounded-full border border-navy/20 text-navy text-sm font-bold hover:bg-sky-pale transition-colors"
       >
         <Icon name="phone" size={16} />
         <span class="num-mont">{tel}</span>
       </a>
       <a
         href="/contact"
-        class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent text-white text-sm font-bold shadow-orange hover:bg-accent-deep transition-colors"
+        class="hidden md:inline-flex whitespace-nowrap items-center gap-2 px-5 py-2.5 rounded-full bg-accent text-white text-sm font-bold shadow-orange hover:bg-accent-deep transition-colors"
       >
         <Icon name="clipboard" size={16} />
         お申込み・見積もり

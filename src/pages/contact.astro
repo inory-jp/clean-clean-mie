@@ -34,16 +34,16 @@ for (const cat of categories) {
   <section class="bg-gradient-to-b from-sky-mist to-white py-12 md:py-16">
     <div class="max-w-5xl mx-auto px-4 md:px-8 text-center">
       <span class="label-en">CONTACT &amp; ORDER</span>
-      <h1 class="text-3xl md:text-5xl font-black text-text mt-3">
+      <h1 class="text-[clamp(1.5rem,5.8vw,2.75rem)] leading-snug font-black text-text mt-3">
         お申込み・<span class="text-navy">見積もり</span>
       </h1>
-      <p class="mt-5 text-text-soft max-w-2xl mx-auto text-sm md:text-base">
-        メニューを選択すると料金が自動計算されます。送信後、栗田より折り返しご連絡いたします（翌営業日中）。
+      <p class="mt-5 text-text-soft max-w-2xl mx-auto body-copy text-balance">
+        <span class="inline-block">メニューを選択すると</span><span class="inline-block">料金が自動計算されます。</span><wbr /><span class="inline-block">送信後、栗田より</span><span class="inline-block">折り返しご連絡いたします</span><span class="inline-block">（翌営業日中）。</span>
       </p>
     </div>
   </section>
 
-  <section class="py-10 md:py-16 bg-white" x-data="orderForm()">
+  <section class="pt-2 pb-12 md:pb-16 bg-white" x-data="orderForm()">
     <div class="max-w-5xl mx-auto px-4 md:px-8">
       <ol class="flex items-center justify-center gap-2 md:gap-6 mb-10 text-xs md:text-sm">
         {
@@ -66,14 +66,14 @@ for (const cat of categories) {
       </ol>
 
       {/* STEP 1: メニュー選択 */}
-      <div x-show="step === 1" class="grid lg:grid-cols-3 gap-8">
+      <div x-show="step === 1" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div class="lg:col-span-2 space-y-4">
           {
             categories.map((cat, ci) => (
               <details class="bg-white border border-line-soft rounded-2xl overflow-hidden group" open={ci === 0}>
                 <summary class="cursor-pointer list-none flex items-center gap-3 p-4 md:p-5 hover:bg-bg-soft transition-colors">
                   <span class="text-2xl md:text-3xl">{cat.icon}</span>
-                  <h2 class="flex-1 text-base md:text-xl font-black text-text">{cat.name}</h2>
+                  <h2 class="flex-1 text-base md:text-xl font-black text-text leading-snug">{cat.name.split(/(?=（)/).map(part => <span class="inline-block">{part}</span>)}</h2>
                   <span class="text-xs text-muted hidden sm:inline">{cat.menus.filter((m) => m.published).length}メニュー</span>
                   <span class="w-8 h-8 rounded-full bg-sky-pale flex items-center justify-center text-navy font-black group-open:rotate-180 transition-transform shrink-0">▼</span>
                 </summary>
@@ -86,20 +86,20 @@ for (const cat of categories) {
                       );
                       return (
                         <div class="bg-bg-soft border border-line-soft rounded-xl overflow-hidden">
-                          <div class="p-4 flex items-start gap-4">
+                          <div class="p-4 flex flex-col min-[460px]:flex-row items-start gap-4">
                             <div class="flex-1 min-w-0">
                               <div class="flex items-center gap-2 flex-wrap">
                                 <span class="font-bold text-text">{m.name}</span>
                                 {m.tag && (
-                                  <span class="text-[10px] bg-accent text-white px-2 py-0.5 rounded-full font-bold">
+                                  <span class="text-xs bg-accent text-white px-2 py-0.5 rounded-full font-bold">
                                     {m.tag}
                                   </span>
                                 )}
                               </div>
                               {m.description && (
-                                <p class="text-xs text-muted mt-1">{m.description}</p>
+                                <p class="text-[0.875rem] text-muted mt-1">{m.description}</p>
                               )}
-                              <div class="mt-2 flex items-baseline gap-2">
+                              <div class="mt-2 flex flex-wrap items-baseline gap-2">
                                 <span class="num-mont text-lg text-accent-deep font-bold">
                                   {m.price != null
                                     ? `¥${m.price.toLocaleString()}`
@@ -109,7 +109,7 @@ for (const cat of categories) {
                               </div>
                             </div>
                             {m.price != null ? (
-                              <div class="flex items-center gap-2 shrink-0">
+                              <div class="flex items-center gap-2 shrink-0 max-[459px]:self-end">
                                 <button
                                   type="button"
                                   class="w-9 h-9 rounded-full border border-navy text-navy font-black hover:bg-sky-pale"
@@ -145,8 +145,8 @@ for (const cat of categories) {
                               x-show={`getQty('${m.id}') > 0`}
                               x-cloak
                             >
-                              <div class="text-[10px] font-bold text-navy-deep mb-2 flex items-center gap-1.5">
-                                <span class="bg-sky text-white px-2 py-0.5 rounded text-[9px]">＋OPTION</span>
+                              <div class="text-xs font-bold text-navy-deep mb-2 flex items-center gap-1.5">
+                                <span class="bg-sky text-white px-2 py-0.5 rounded text-xs">＋OPTION</span>
                                 追加できるオプション
                               </div>
                               <div class="space-y-2">
@@ -155,7 +155,7 @@ for (const cat of categories) {
                                   const cid = `${o.id}@${m.id}`;
                                   const composedName = `${o.name}（${m.name}用）`;
                                   return (
-                                    <div class="flex items-start gap-3 bg-white rounded-lg p-3">
+                                    <div class="flex flex-col min-[460px]:flex-row items-start gap-3 bg-white rounded-lg p-3">
                                       <div class="flex-1 min-w-0">
                                         <div class="font-bold text-sm text-text">{o.name}</div>
                                         <p class="text-xs text-muted mt-0.5">{o.description}</p>
@@ -163,7 +163,7 @@ for (const cat of categories) {
                                           +¥{o.price.toLocaleString()} ({o.duration})
                                         </div>
                                       </div>
-                                      <div class="flex items-center gap-1.5 shrink-0">
+                                      <div class="flex items-center gap-1.5 shrink-0 max-[459px]:self-end">
                                         <button
                                           type="button"
                                           class="w-8 h-8 rounded-full border border-navy text-navy font-black hover:bg-sky-pale text-sm"
@@ -223,7 +223,7 @@ for (const cat of categories) {
 
             {/* Cross-sell hint */}
             <div
-              class="mt-3 bg-gold/10 border border-gold/30 rounded-xl p-3 text-[11px] text-text-soft leading-relaxed"
+              class="mt-3 bg-gold/10 border border-gold/30 rounded-xl p-3 text-xs text-text-soft leading-relaxed"
               x-show="cart.length > 0 && cart.length < 2"
             >
               💡 <strong class="text-navy">他のサービスとまとめると</strong>セット割対象。<br />
@@ -243,7 +243,7 @@ for (const cat of categories) {
             {/* Coupon code input (informational - actual discount applied manually by owner) */}
             <div class="mt-4 pt-4 border-t border-line-soft">
               <label class="block">
-                <span class="text-xs text-muted font-bold">クーポンコード <span class="text-[10px] font-normal">(任意)</span></span>
+                <span class="text-xs text-muted font-bold">クーポンコード <span class="text-xs font-normal">(任意)</span></span>
                 <input
                   type="text"
                   x-model="customer.coupon"
@@ -251,7 +251,7 @@ for (const cat of categories) {
                   class="mt-1 w-full px-3 py-2 text-sm rounded-lg border border-line focus:border-navy focus:outline-none focus:ring-2 focus:ring-sky-light uppercase"
                 />
               </label>
-              <p class="mt-1 text-[10px] text-muted leading-relaxed">
+              <p class="mt-1 text-xs text-muted leading-relaxed">
                 ※ 表示金額には反映されません。栗田より折り返し連絡時に適用後の金額をお伝えします。
               </p>
             </div>
